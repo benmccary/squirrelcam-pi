@@ -77,14 +77,14 @@ It also caps bursts at 30 per hour with a 60 second cooldown, so a mistake costs
 tens of thousands. Change with `--per-hour` and `--cooldown` in the service file's `ExecStart` line.
 
 ## 7. On the desktop: process what arrives
-Photos land in `<photos>/incoming`. Run the pipeline on them every 15 minutes:
+Photos land in `~/dev/squirrel-net/photos/inbox`. Run the classifier on them every 5 minutes:
 ```bash
 crontab -e
 # add this line (adjust the folder):
-*/15 * * * * cd /path/to/squirrel-net && docker compose run --rm -T squirrelid ingest /photos/incoming >> data/ingest.log 2>&1
+*/5 * * * * cd /home/benmccary/dev/squirrel-net && ~/dev/squirrel-net/classify_photos.py --interval 300 >> data/classify.log 2>&1
 ```
-`ingest` finds squirrels (the GPU makes this a few seconds per photo), crops them, and skips photos with no
-squirrel, so photos of cats, birds and other animals are discarded here. Then label in the web UI as before.
+`classify_photos.py` uses YOLO on your desktop GPU to detect squirrels — a few seconds per photo — and moves
+photos to `squirrels/` or `not-squirrels/` so only relevant photos pile up.
 
 ## Limits
 - No night vision: after dark the picture is too dark. Motion at dusk may produce dark, useless photos.
