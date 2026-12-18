@@ -1,0 +1,21 @@
+# Model weights (downloaded during install, not source)
+models/*.pt
+models/*_ncnn_model/
+models/*.ncnn
+
+# Logs and capture output
+log/
+debug/
+outbox/
+
+# Virtual environment
+venv/
+.env/
+
+# Config with host-specific secrets (SSH destinations)
+config.env
+
+# Transient files
+*.jpg
+*.tmp
+*.pyc
