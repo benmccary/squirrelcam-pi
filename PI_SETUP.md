@@ -25,12 +25,12 @@ On the Pi:
 ```bash
 ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519        # skip if the key already exists
 ssh-copy-id <user>@<desktop-name>.local                  # asks for the desktop password once
-ssh <user>@<desktop-name>.local "mkdir -p <path-to-photos>/incoming"
+ssh <user>@<desktop-name>.local "mkdir -p <path-to-photos>/inbox"
 ```
 
 ## 3. Install (on the Pi)
 ```bash
-bash install.sh <user>@<desktop-name>.local:<path-to-photos>/incoming/
+bash install.sh <user>@<desktop-name>.local:<path-to-photos>/inbox/
 ```
 It installs the camera libraries and the YOLO detector (several minutes), copies the script, registers the
 service, and tells you whether the desktop login works. It does not start anything yet. The first run of the
@@ -52,7 +52,7 @@ From the desktop: `scp <user>@<pi-name>.local:squirrelcam/snapshot.jpg .` and op
 ```
 The first start prints `Detecting: Animal, Cat, Dog, ... Squirrel ...` (the classes found in the model). Walk
 a pet or hold up a photo of an animal in the watched area. You should see a `burst` line and, a few seconds
-later, files arriving in the desktop's `incoming` folder. Stop with Ctrl+C.
+later, files arriving in the desktop's `inbox` folder. Stop with Ctrl+C.
 
 ## 6. Run it all the time
 ```bash
