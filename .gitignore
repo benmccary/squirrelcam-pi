@@ -1,7 +1,7 @@
 # Model weights (downloaded during install, not source)
-models/*.pt
-models/*_ncnn_model/
-models/*.ncnn
+**/*.pt
+**/*_ncnn_model/
+**/*.ncnn
 
 # Logs and capture output
 log/
