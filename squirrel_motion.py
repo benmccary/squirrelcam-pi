@@ -389,7 +389,8 @@ def size(text):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--base", default=os.environ.get("SQUIRREL_BASE", str(Path.home() / "squirrelcam")))
+    _default_base = os.environ.get("SQUIRREL_BASE", str(Path(__file__).resolve().parent))
+    ap.add_argument("--base", default=_default_base)
     ap.add_argument("--dest", default=os.environ.get("SQUIRREL_DEST", ""),
                     help="rsync destination, e.g. user@desktop.local:/path/to/photos/incoming/")
     ap.add_argument("--roi", type=parse_roi, default=parse_roi(os.environ.get("SQUIRREL_ROI", "0,0,1,1")),
