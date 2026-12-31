@@ -1,0 +1,15 @@
+[Unit]
+Description=Squirrel camera (animal detection, burst, send to desktop)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=benmccary
+WorkingDirectory=/home/benmccary/squirrelcam-pi
+EnvironmentFile=-/home/benmccary/squirrelcam-pi/config.env
+ExecStart=/home/benmccary/squirrelcam-pi/venv/bin/python /home/benmccary/squirrelcam-pi/squirrel_motion.py --debug --model yolov8n-oiv7.pt --classes Squirrel,Animal,Mammal,Cat,Dog,Rabbit,Raccoon --no-detect
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
