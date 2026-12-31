@@ -139,18 +139,7 @@ class AnimalGate:
         models_dir = Path(models_dir or Path.home() / "squirrelcam" / "models")
         models_dir.mkdir(parents=True, exist_ok=True)
         os.chdir(models_dir)                           # the weights download and export land here
-        stem = Path(model_path).stem
-        ncnn = models_dir / f"{stem}_ncnn_model"
-        if ncnn.exists():
-            self.model = YOLO(str(ncnn), task="detect")
-        else:                                          # first run: download, then convert to the fast Pi format
-            m = YOLO(model_path)
-            try:
-                m.export(format="ncnn", imgsz=imgsz)
-                self.model = YOLO(str(ncnn), task="detect")
-            except Exception as e:  # noqa: BLE001  (slower but works)
-                print(f"NCNN export failed ({type(e).__name__}); using the slower PyTorch model.")
-                self.model = m
+        self.model = YOLO(model_path)
         self.names = {int(k): v for k, v in self.model.names.items()}
         self.wanted = self.resolve(classes, self.names.values())
         self.conf, self.see_conf, self.imgsz = conf, see_conf, imgsz
