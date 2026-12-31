@@ -7,7 +7,7 @@ Wants=network-online.target
 User=benmccary
 WorkingDirectory=/home/benmccary/squirrelcam-pi
 EnvironmentFile=-/home/benmccary/squirrelcam-pi/config.env
-ExecStart=/home/benmccary/squirrelcam-pi/venv/bin/python /home/benmccary/squirrelcam-pi/squirrel_motion.py --debug --model yolov8n-oiv7.pt --classes Squirrel,Animal,Mammal,Cat,Dog,Rabbit,Raccoon --no-detect
+ExecStart=/home/benmccary/squirrelcam-pi/venv/bin/python /home/benmccary/squirrelcam-pi/squirrel_motion.py --debug --model yolov8n-oiv7.pt --classes Squirrel,Animal,Mammal,Cat,Dog,Rabbit,Raccoon
 Restart=always
 RestartSec=10
 
